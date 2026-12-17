@@ -5,6 +5,7 @@
   "minAppVersion": "3.1.1",
   "description": "独立的第三方网易云音乐源：扫码登录、曲库、歌单、取流与歌词。",
   "author": "bin-bash-dev",
+  "repository": "https://github.com/bin-bash-dev/ypm-netease-plugin",
   "main": "index.js",
   "playback": "stream",
   "permissions": {

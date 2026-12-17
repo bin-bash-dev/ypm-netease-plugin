@@ -3,11 +3,36 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Third-party NetEase Cloud Music source plugin for YesPlayMusic",
+  "description": "Third-party NetEase Cloud Music source plugin for YesPlayMusic (developer preview)",
+  "license": "MIT",
+  "author": "bin-bash-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bin-bash-dev/ypm-netease-plugin.git"
+  },
+  "homepage": "https://github.com/bin-bash-dev/ypm-netease-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/bin-bash-dev/ypm-netease-plugin/issues"
+  },
+  "keywords": [
+    "yesplaymusic",
+    "netease-cloud-music",
+    "music-plugin",
+    "quickjs"
+  ],
+  "files": [
+    "index.js",
+    "plugin.json",
+    "src",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test test/*.test.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

@@ -1,6 +1,6 @@
 # 实施状态
 
-依据 `D:/网易云/work/ypm-plugin-netease/docs/implementation-plan.md`。当前只执行到 P1 和 P2/P3 的部分纵向能力。
+公开源码预览：`v0.1.0`（GitHub prerelease）。依据计划工作区中的分阶段实施计划，当前只执行到 P1 和 P2/P3 的部分纵向能力。
 
 | 阶段 | 状态 | 已交付或缺口 |
 | --- | --- | --- |

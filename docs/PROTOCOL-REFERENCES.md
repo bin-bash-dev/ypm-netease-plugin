@@ -1,0 +1,37 @@
+# 协议参考与证据边界
+
+本仓库为独立实现，不复制第三方源码。以下资料只用于核对协议事实、字段与降级顺序。
+
+## 上游宿主合同
+
+- `D:/网易云/.scratch/upstream-main-1950209/docs/plugins.zh-CN.md`：QuickJS 环境、`host.storage`、`host.crypto.md5`、`host.crypto.aesEcbEncrypt`、`host.signInPrompt`、导出合同与错误码。
+- `lib/plugin/runtime.dart`、`prelude.dart`、`manifest.dart`：真实模块加载、导出枚举、调用超时、权限与宿主能力实现。
+- 目标宿主版本：YesPlayMusic 3.1.1。
+
+## 旧 Electron 归档（只读）
+
+归档路径：`D:/网易云/archive/electron/YesPlayMusic`，未修改。
+
+- `node_modules/@neteaseapireborn/api/util/crypto.js`（4.29.7）：EAPI 为 AES-128-ECB/PKCS7，使用固定 key、`nobody{path}use{text}md5forencrypt` 摘要与分隔符 `-36cd479b6b5-`。
+- 同包 `util/request.js`：EAPI 为表单 POST，路径前缀由 `/api/` 变为 `/eapi/`；核对过设备、版本、请求标识与 Cookie 边界。
+- 同包 `module/login_qr_key.js`、`login_qr_check.js`：`type=3`，状态 800/801/802/803。
+- 同包 `module/song_url_v1.js`：`sky` 需要 `immerseType=c51`。
+- 同包 `module/lyric_new.js`：`/api/song/lyric/v1` 与 `yv/ytv/yrv` 参数可取得 YRC。
+- 归档 `src/api/track.js`：九档顺序为 `jymaster, dolby, sky, jyeffect, hires, lossless, exhigh, higher, standard`；仅接受存在 URL 且 `freeTrialInfo === null` 的结果。
+
+## 公开第三方候选（仅行为参考）
+
+- `lymzzyh/ypm-plugin-netease` 的 `client.js`、`index.js`、`models.js`：用于交叉核对 `interfacepc.music.163.com` EAPI 路径、账号确认、目录与歌词字段。
+- 未 fork，未复制其源码、翻译或资源；本仓库的模块边界、状态机、错误模型、测试与代码均为独立编写。
+
+## 已执行的协议核对
+
+- Node 独立 AES-ECB 实现生成固定向量，再与仓库签名实现对照。
+- 2026-12-18 使用匿名请求核对 `interfacepc.music.163.com`：`cloudsearch/pc`、`v1/album`、`v1/artist`、`artist/albums`、`v6/playlist/detail`、`song/enhance/player/url/v1`、`song/lyric/v1`。
+- 真实 QuickJS 宿主中匿名执行搜索、歌词与标准取流成功。
+
+## 未证实事项
+
+- 登录后响应、账号会话轮换、真实会员音质、完整音频字节与 URL 过期行为。
+- 所有端点随时间变化、风控、地区差异与官方客户端互通。
+- 未从公开资料或实测推导出的能力不写入实现声明。

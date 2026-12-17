@@ -1,0 +1,36 @@
+{
+  "id": "binbash.netease",
+  "name": "网易云音乐",
+  "version": "0.1.0",
+  "minAppVersion": "3.1.1",
+  "description": "独立的第三方网易云音乐源：扫码登录、曲库、歌单、取流与歌词。",
+  "author": "bin-bash-dev",
+  "main": "index.js",
+  "playback": "stream",
+  "permissions": {
+    "network": [
+      "interfacepc.music.163.com"
+    ]
+  },
+  "settings": [
+    {
+      "key": "quality",
+      "label": "音质",
+      "type": "select",
+      "default": "",
+      "help": "优先使用所选音质，不可用时逐级降低；不会用试听片段代替完整歌曲。",
+      "options": [
+        { "value": "", "label": "跟随播放器" },
+        { "value": "standard", "label": "标准" },
+        { "value": "higher", "label": "较高" },
+        { "value": "exhigh", "label": "极高" },
+        { "value": "lossless", "label": "无损" },
+        { "value": "hires", "label": "Hi-Res" },
+        { "value": "jyeffect", "label": "高清臻音" },
+        { "value": "sky", "label": "沉浸声" },
+        { "value": "dolby", "label": "杜比全景声" },
+        { "value": "jymaster", "label": "超清母带" }
+      ]
+    }
+  ]
+}

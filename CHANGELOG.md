@@ -4,6 +4,17 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+### Fixed
+
+- `movePlaylistTrack` 改用人实际验证有效的 `/api/playlist/manipulate/tracks` `op=update`；`/api/playlist/order/update` 是歌单排序，不会移动歌单内曲目。
+
+### Verified
+
+- 使用本机旧版 YesPlayMusic 登录态完成会话恢复、重启保留、可回滚写操作与听歌上报。
+- 九档请求返回 6 种实际档位；6 个唯一报价完整下载，字节数与 SHA-256 校验通过。详见 `docs/LIVE-VERIFICATION.md`。
+
 ## [0.2.0] - 2026-12-17
 
 ### Added
@@ -43,6 +54,7 @@
 - 未实现网页、短信、密码登录、个人曲库、云盘、评论、续签、一起听、扩展 UI 与六目标发布包。
 - 会员音质、全部音质档和完整音频字节尚未验证。
 
-[Unreleased]: https://github.com/bin-bash-dev/ypm-netease-plugin/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/bin-bash-dev/ypm-netease-plugin/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.2.1
 [0.2.0]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.2.0
 [0.1.0]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.1.0

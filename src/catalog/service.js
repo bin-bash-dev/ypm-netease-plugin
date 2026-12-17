@@ -320,7 +320,7 @@ export function createCatalogService({ client, session, crypto }) {
     if (start === target) return;
     const [moved] = ids.splice(start, 1);
     ids.splice(target, 0, moved);
-    await request("/api/playlist/order/update", { ids: JSON.stringify(ids.map(Number)) });
+    await request("/api/playlist/manipulate/tracks", { op: "update", pid: playlistId, trackIds: JSON.stringify(ids.map(Number)) });
   }
 
   async function cloudPage(offset) {

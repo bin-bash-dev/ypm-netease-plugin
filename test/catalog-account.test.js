@@ -109,9 +109,9 @@ test("playlist writes validate inputs, serialize ids, and reorder by final posit
   const orderCalls = [];
   const { service, calls } = setup((path, data) => {
     if (path === "/api/playlist/create") return { id: 88, playlist: { name: data.name, creator: { userId: 7 } } };
-    if (path === "/api/playlist/update/name" || path === "/api/playlist/remove" || path === "/api/playlist/manipulate/tracks" || path === "/api/playlist/subscribe" || path === "/api/playlist/unsubscribe") return { code: 200 };
+    if (path === "/api/playlist/manipulate/tracks") { if (data.op === "update") orderCalls.push(data); return { code: 200 }; }
+    if (path === "/api/playlist/update/name" || path === "/api/playlist/remove" || path === "/api/playlist/subscribe" || path === "/api/playlist/unsubscribe") return { code: 200 };
     if (path === "/api/v6/playlist/detail") return { playlist: { trackIds: [{ id: 1 }, { id: 2 }, { id: 3 }] } };
-    if (path === "/api/playlist/order/update") { orderCalls.push(data); return { code: 200 }; }
     throw new Error(path);
   });
   const created = await service.createPlaylist({ name: "New list" });
@@ -125,7 +125,7 @@ test("playlist writes validate inputs, serialize ids, and reorder by final posit
   await service.savePlaylist({ id: "88", on: true });
   await service.savePlaylist({ id: "88", on: false });
   await service.movePlaylistTrack({ id: "88", from: 0, to: 2 });
-  assert.deepEqual(orderCalls, [{ ids: "[2,3,1]" }]);
+  assert.deepEqual(orderCalls, [{ op: "update", pid: "88", trackIds: "[2,3,1]" }]);
   const added = calls.find((call) => call.path === "/api/playlist/manipulate/tracks" && call.data.op === "add");
   assert.equal(added.data.trackIds, JSON.stringify(["1", "2"]));
   const removed = calls.find((call) => call.path === "/api/playlist/manipulate/tracks" && call.data.op === "del");

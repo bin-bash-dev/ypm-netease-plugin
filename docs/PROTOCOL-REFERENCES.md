@@ -20,7 +20,8 @@
 - 归档 `src/api/track.js`：九档顺序为 `jymaster, dolby, sky, jyeffect, hires, lossless, exhigh, higher, standard`；仅接受存在 URL 且 `freeTrialInfo === null` 的结果。
 - 归档内嵌 API 的 `like.js`、`likelist.js`、`album_sub.js`、`artist_sub.js`、`playlist_*.js`、`comment*.js`、`search_hot_detail.js`、`search_suggest.js`：用于核对个人曲库、歌单写操作、评论、热搜与联想的路径和参数。
 - 归档 `src/api/listenTogether.js`、`src/utils/listenTogether.js`、`src/electron/ncmModules/listentogether_ichat_*.js`：用于核对一起听房间、心跳、命令类型、serverSeq/clientSeq、队列和 ichat 路由。
-- 公开候选的 `client.js` 中 clientlog osx 上报字段用于交叉核对 `nowPlaying`/`scrobble`；真实账号上报效果未验证。
+- 公开候选的 `client.js` 中 clientlog osx 上报字段用于交叉核对 `nowPlaying`/`scrobble`；真实账号上报已取得 HTTP 200 与最近播放证据。
+- 真实账号测试确认 `/api/playlist/order/update` 只调整歌单顺序；歌单内曲目移动使用 `/api/playlist/manipulate/tracks` 的 `op=update`，已在临时歌单中验证顺序变化。
 
 ## 公开第三方候选（仅行为参考）
 

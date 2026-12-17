@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- 独立 companion 本地服务：命名管道/Unix socket、回环 HTTP 随机令牌、只渲染脱敏 ViewModel。
+- companion 页面与白名单 intent：授权播控关闭时禁用，seek/replaceQueue 参数校验，严格 CSP。
+- 插件侧 IPC 网关：按行分帧、重连、重复/过期拒绝、把授权 intent 映射到 `player.applyCommand`。
+- `companion-entry.js` 与 `scripts/build-companion-variant.mjs`：显式 `permissions.ipc` 的独立变体，不污染生产清单。
+
+### Verified
+
+- 83 项 Node 测试通过，含 IPC gateway、重连、本地 HTTP/pipe 端到端与授权网关测试。
+- 真实 QuickJS 宿主成功加载 companion-enabled 变体，确认独立 id、显式 IPC 权限与基础导出。
+- 尚未把真实一起听房间事件接到 companion 页面，也未在扩展宿主验证真实播控。
+
 ## [0.2.1] - 2026-12-17
 
 ### Fixed
@@ -54,7 +69,8 @@
 - 未实现网页、短信、密码登录、个人曲库、云盘、评论、续签、一起听、扩展 UI 与六目标发布包。
 - 会员音质、全部音质档和完整音频字节尚未验证。
 
-[Unreleased]: https://github.com/bin-bash-dev/ypm-netease-plugin/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/bin-bash-dev/ypm-netease-plugin/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.3.0
 [0.2.1]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.2.1
 [0.2.0]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.2.0
 [0.1.0]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.1.0

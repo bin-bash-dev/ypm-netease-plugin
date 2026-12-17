@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网易云音乐 · 一起听 companion</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">临时 companion · 开发者预览</p><h1>一起听</h1></div>
+      <span id="connection" class="pill">连接中…</span>
+    </header>
+    <section class="notice" id="readonly">正在读取脱敏 ViewModel…</section>
+    <section class="grid">
+      <article class="card room">
+        <h2>房间</h2>
+        <dl>
+          <div><dt>状态</dt><dd id="phase">—</dd></div>
+          <div><dt>房间号</dt><dd id="room">—</dd></div>
+          <div><dt>身份</dt><dd id="role">—</dd></div>
+          <div><dt>代次</dt><dd id="revision">—</dd></div>
+        </dl>
+      </article>
+      <article class="card members">
+        <h2>成员</h2>
+        <ul id="member-list"></ul>
+        <p id="members-empty" class="muted">暂无成员信息</p>
+      </article>
+      <article class="card peer">
+        <h2>对方状态</h2>
+        <p id="peer-empty" class="muted">暂无对方状态</p>
+        <dl id="peer">
+          <div><dt>歌曲</dt><dd id="peer-song">—</dd></div>
+          <div><dt>播放</dt><dd id="peer-status">—</dd></div>
+          <div><dt>进度</dt><dd id="peer-progress">—</dd></div>
+        </dl>
+      </article>
+    </section>
+    <section class="card controls">
+      <h2>授权播控</h2>
+      <p id="control-note" class="muted"></p>
+      <div class="button-row">
+        <button type="button" data-action="previous">上一首</button>
+        <button type="button" data-action="play">播放</button>
+        <button type="button" data-action="pause">暂停</button>
+        <button type="button" data-action="next">下一首</button>
+      </div>
+      <div class="inline">
+        <label>跳到毫秒 <input id="seek-position" type="number" min="0" step="1000" placeholder="30000"></label>
+        <button type="button" data-action="seek">跳转</button>
+      </div>
+      <div class="inline">
+        <label>替换队列（歌曲 ID，逗号分隔） <input id="queue-ids" type="text" placeholder="101,102"></label>
+        <button type="button" data-action="replaceQueue">替换队列</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+    <footer>本地临时界面：只渲染脱敏 ViewModel 并转发白名单 intent，不保存网易云会话，不直连网易云，也不自行控制播放器。</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@ import { unavailable } from "../shared/errors.js";
 import { resourceId } from "../shared/ids.js";
 import { fallbackLevels, isCompleteOffer, resolveQuality, toAudioStream } from "./quality.js";
 
-export function createPlaybackService({ client, session, crypto, settings }) {
+export function createPlaybackService({ client, session, crypto, settings, now = () => Date.now() }) {
   async function request(path, data = {}) {
     const epoch = session.generation;
     const { result, cookies } = await client.request(path, data, {
@@ -25,7 +25,7 @@ export function createPlaybackService({ client, session, crypto, settings }) {
       });
       const offer = Array.isArray(payload.data) ? payload.data[0] : null;
       if (offer && String(offer.id ?? songId) === songId && isCompleteOffer(offer)) {
-        return toAudioStream(offer, level);
+        return toAudioStream(offer, level, now());
       }
     }
     throw unavailable(session.hasSession()

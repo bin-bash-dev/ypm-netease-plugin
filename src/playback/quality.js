@@ -32,12 +32,19 @@ export function isCompleteOffer(offer) {
   return trial === undefined || trial === null || trial === "" || trial === "null";
 }
 
-export function toAudioStream(offer, requestedLevel) {
-  return {
+export function toAudioStream(offer, requestedLevel, now = Date.now()) {
+  const result = {
     url: offer.url.replace(/^http:\/\//i, "https://"),
     type: String(offer.type ?? ""),
     quality: String(offer.level ?? requestedLevel),
     bitRate: Number(offer.br) || 0,
     size: Number(offer.size) || 0,
   };
+  const expi = Number(offer.expi);
+  if (Number.isFinite(expi) && expi > 0) result.expiresAt = new Date(now + expi * 1000).toISOString();
+  for (const key of ["gain", "peak"]) {
+    const value = Number(offer[key]);
+    if (Number.isFinite(value)) result[key] = value;
+  }
+  return result;
 }

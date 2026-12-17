@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Added
+
+- 官方网页登录模式，支持在宿主独立官方网页完成网页、短信或密码登录；插件不接触密码。
+- 个人主页、喜欢/是否喜欢、收藏专辑/歌手、最近播放、我的歌单、云盘分页、首页推荐与榜单。
+- 歌单创建/重命名/删除/收藏/增删曲目/移动，以及评论读取、发表、回复和点赞。
+- `nowPlaying`、`scrobble`、`played` 的 clientlog 上报。
+- 罗马音、云盘内嵌歌词回退；取流可选 `expiresAt/gain/peak`。
+- 一起听协议解析、房间状态机、命令去重、脱敏 ViewModel、companion 消息合同与授权播控网关。
+- 宿主全部 17 种界面语言的插件静态元数据。
+
+### Verified
+
+- 80 项离线测试通过；真实 QuickJS 宿主成功加载全部 35 个导出，并完成匿名首页、热搜、联想、评论、歌词和标准取流。
+- 未进行真实账号写操作、会员音质、一起听互通或六目标实机验证。
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
@@ -26,5 +43,6 @@
 - 未实现网页、短信、密码登录、个人曲库、云盘、评论、续签、一起听、扩展 UI 与六目标发布包。
 - 会员音质、全部音质档和完整音频字节尚未验证。
 
-[Unreleased]: https://github.com/bin-bash-dev/ypm-netease-plugin/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/bin-bash-dev/ypm-netease-plugin/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.2.0
 [0.1.0]: https://github.com/bin-bash-dev/ypm-netease-plugin/releases/tag/v0.1.0

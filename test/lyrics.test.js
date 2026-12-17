@@ -62,7 +62,7 @@ test("lyrics service requests the YRC-capable v1 endpoint with validated id", as
       return { result: { lrc: { lyric: "[00:00.00]line" }, tlyric: { lyric: "" }, yrc: { lyric: "[0,1000](0,1000,0)line" } }, cookies: {} };
     },
   };
-  const session = { generation: 1, cookies: () => ({}), ensureDeviceId: () => "dev", applyIfCurrent: () => true };
+  const session = { generation: 1, cookies: () => ({}), account: () => null, hasSession: () => false, ensureDeviceId: () => "dev", applyIfCurrent: () => true };
   const service = createLyricsService({ client, session, crypto: { md5: () => "unused" } });
   const result = await service.lyrics({ id: "5257138" });
   assert.deepEqual(calls[0], {
@@ -72,4 +72,36 @@ test("lyrics service requests the YRC-capable v1 endpoint with validated id", as
   assert.equal(result.lines[0].words[0].text, "line");
   await assert.rejects(() => service.lyrics({ id: "bad" }), (error) => error.code === "unavailable");
   assert.equal(calls.length, 1);
+});
+
+test("romanization is aligned to YRC lines and preserved as raw LRC", () => {
+  const lines = parseYrc("[1000,2000](1000,500,0)Hello (1500,500,0)world\n[4000,1000]Next", "[00:01.00]你好世界", "[00:01.00]ni hao shi jie\n[00:04.00]xia yi ju");
+  assert.equal(lines[0].romanization, "ni hao shi jie");
+  assert.equal(lines[1].romanization, "xia yi ju");
+  const mapped = mapLyrics({
+    lrc: { lyric: "[00:01.00]Hello world" },
+    romalrc: { lyric: "[00:01.00]Hello world roman" },
+    yrc: { lyric: "[1000,2000](1000,500,0)Hello (1500,500,0)world" },
+  });
+  assert.equal(mapped.romanization, "[00:01.00]Hello world roman");
+  assert.equal(mapped.lines[0].romanization, "Hello world roman");
+});
+
+test("missing online lyrics fall back to embedded cloud lyrics when logged in", async () => {
+  const calls = [];
+  const client = {
+    request: async (path, data) => {
+      calls.push({ path, data });
+      if (path === "/api/song/lyric/v1") return { result: { lrc: { lyric: "[00:00.00]纯音乐，请欣赏" }, tlyric: { lyric: "" } }, cookies: {} };
+      if (path === "/api/cloud/lyric/get") return { result: { lrc: { lyric: "[00:01.00]embedded" }, tlyric: { lyric: "[00:01.00]内嵌翻译" } }, cookies: {} };
+      throw new Error(path);
+    },
+  };
+  const session = { generation: 1, cookies: () => ({ MUSIC_U: "session" }), account: () => ({ id: "7" }), hasSession: () => true, ensureDeviceId: () => "dev", applyIfCurrent: () => true };
+  const service = createLyricsService({ client, session, crypto: { md5: () => "unused" } });
+  const result = await service.lyrics({ id: "101" });
+  assert.deepEqual(calls[1], { path: "/api/cloud/lyric/get", data: { userId: "7", songId: "101", lv: -1, kv: -1 } });
+  assert.equal(result.lrc, "[00:01.00]embedded");
+  assert.equal(result.translation, "[00:01.00]内嵌翻译");
+  assert.equal("lines" in result, false);
 });

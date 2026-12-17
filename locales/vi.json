@@ -1,0 +1,20 @@
+{
+  "网易云音乐": "NetEase Cloud Music",
+  "独立的第三方网易云音乐源：扫码登录、曲库、歌单、取流与歌词。": "Nguồn NetEase Cloud Music bên thứ ba độc lập: đăng nhập QR, danh mục, danh sách phát, phát trực tuyến và lời bài hát.",
+  "登录方式": "Phương thức đăng nhập",
+  "二维码直接登录；官方网页模式在宿主独立网页窗口中完成，可使用网页、短信或密码登录，插件不接触密码。": "QR đăng nhập trực tiếp. Chế độ web chính thức mở trong cửa sổ web riêng của ứng dụng chủ và hỗ trợ đăng nhập qua web, SMS hoặc mật khẩu; plugin không bao giờ thấy mật khẩu.",
+  "二维码": "Mã QR",
+  "官方网页登录": "Đăng nhập web chính thức",
+  "音质": "Chất lượng âm thanh",
+  "优先使用所选音质，不可用时逐级降低；不会用试听片段代替完整歌曲。": "Ưu tiên chất lượng đã chọn và giảm dần từng cấp; đoạn nghe thử không bao giờ được coi là bài hát đầy đủ.",
+  "跟随播放器": "Theo trình phát",
+  "标准": "Tiêu chuẩn",
+  "较高": "Cao hơn",
+  "极高": "Rất cao",
+  "无损": "Không mất dữ liệu",
+  "Hi-Res": "Hi-Res",
+  "高清臻音": "Độ phân giải cao",
+  "沉浸声": "Âm thanh không gian",
+  "杜比全景声": "Dolby Atmos",
+  "超清母带": "Master"
+}

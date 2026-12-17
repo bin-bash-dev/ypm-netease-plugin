@@ -1,7 +1,7 @@
 {
   "id": "binbash.netease",
   "name": "网易云音乐",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "3.1.1",
   "description": "独立的第三方网易云音乐源：扫码登录、曲库、歌单、取流与歌词。",
   "author": "bin-bash-dev",
@@ -10,10 +10,24 @@
   "playback": "stream",
   "permissions": {
     "network": [
-      "interfacepc.music.163.com"
+      "interfacepc.music.163.com",
+      "music.163.com",
+      "clientlog.music.163.com",
+      "interface9.music.163.com"
     ]
   },
   "settings": [
+    {
+      "key": "loginMode",
+      "label": "登录方式",
+      "type": "select",
+      "default": "qr",
+      "help": "二维码直接登录；官方网页模式在宿主独立网页窗口中完成，可使用网页、短信或密码登录，插件不接触密码。",
+      "options": [
+        { "value": "qr", "label": "二维码" },
+        { "value": "web", "label": "官方网页登录" }
+      ]
+    },
     {
       "key": "quality",
       "label": "音质",

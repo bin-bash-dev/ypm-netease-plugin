@@ -21,5 +21,13 @@ export function createHostRuntime(host) {
     sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
     timeoutSignal: (ms) => AbortSignal.timeout(ms),
     prompt: (options) => host.signInPrompt(options ?? {}),
+    webSignIn: (options) => host.webSignIn(options),
+    openURL: (url) => host.openURL(String(url)),
+    capabilities: {
+      metadata: host.capabilities?.metadata === true,
+      streamRenewal: host.capabilities?.streamRenewal === true,
+      playerControl: host.capabilities?.playerControl === true,
+      dynamicUI: host.capabilities?.dynamicUI === true,
+    },
   };
 }

@@ -1,5 +1,5 @@
 import { resourceId } from "../shared/ids.js";
-import { mapLyrics } from "./mappers.js";
+import { isPlaceholderLyrics, lyricText, mapLyrics } from "./mappers.js";
 
 export function createLyricsService({ client, session, crypto }) {
   async function request(path, data = {}) {
@@ -25,7 +25,18 @@ export function createLyricsService({ client, session, crypto }) {
       ytv: 0,
       yrv: 0,
     });
-    return mapLyrics(payload);
+    let result = mapLyrics(payload);
+    const account = session.account();
+    if ((!result.lrc || isPlaceholderLyrics(result.lrc)) && account?.id && session.hasSession()) {
+      try {
+        const embedded = await request("/api/cloud/lyric/get", { userId: account.id, songId, lv: -1, kv: -1 });
+        const lrc = lyricText(embedded.lrc);
+        if (lrc.trim()) result = mapLyrics({ lrc: embedded.lrc, tlyric: embedded.tlyric });
+      } catch (error) {
+        if (error?.code === "signIn") throw error;
+      }
+    }
+    return result;
   }
 
   return { lyrics };

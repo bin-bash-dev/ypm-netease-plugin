@@ -18,6 +18,9 @@
 - 同包 `module/song_url_v1.js`：`sky` 需要 `immerseType=c51`。
 - 同包 `module/lyric_new.js`：`/api/song/lyric/v1` 与 `yv/ytv/yrv` 参数可取得 YRC。
 - 归档 `src/api/track.js`：九档顺序为 `jymaster, dolby, sky, jyeffect, hires, lossless, exhigh, higher, standard`；仅接受存在 URL 且 `freeTrialInfo === null` 的结果。
+- 归档内嵌 API 的 `like.js`、`likelist.js`、`album_sub.js`、`artist_sub.js`、`playlist_*.js`、`comment*.js`、`search_hot_detail.js`、`search_suggest.js`：用于核对个人曲库、歌单写操作、评论、热搜与联想的路径和参数。
+- 归档 `src/api/listenTogether.js`、`src/utils/listenTogether.js`、`src/electron/ncmModules/listentogether_ichat_*.js`：用于核对一起听房间、心跳、命令类型、serverSeq/clientSeq、队列和 ichat 路由。
+- 公开候选的 `client.js` 中 clientlog osx 上报字段用于交叉核对 `nowPlaying`/`scrobble`；真实账号上报效果未验证。
 
 ## 公开第三方候选（仅行为参考）
 
@@ -27,7 +30,7 @@
 ## 已执行的协议核对
 
 - Node 独立 AES-ECB 实现生成固定向量，再与仓库签名实现对照。
-- 2026-12-18 使用匿名请求核对 `interfacepc.music.163.com`：`cloudsearch/pc`、`v1/album`、`v1/artist`、`artist/albums`、`v6/playlist/detail`、`song/enhance/player/url/v1`、`song/lyric/v1`。
+- 2026-12-17/18 使用匿名请求核对 `interfacepc.music.163.com`：`cloudsearch/pc`、`v1/album`、`v1/artist`、`artist/albums`、`v6/playlist/detail`、`song/enhance/player/url/v1`、`song/lyric/v1`、`personalized/playlist`、`toplist/detail`、`hotsearchlist/get`、`search/suggest/web`、`v1/resource/comments/R_SO_4_*`。
 - 真实 QuickJS 宿主中匿名执行搜索、歌词与标准取流成功。
 
 ## 未证实事项

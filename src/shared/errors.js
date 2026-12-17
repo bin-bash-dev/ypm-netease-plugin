@@ -4,6 +4,7 @@ export class PluginError extends Error {
     this.name = "PluginError";
     this.code = code;
     this.retryable = retryable;
+    this.recoverable = retryable;
     if (cause !== undefined) this.cause = cause;
   }
 }

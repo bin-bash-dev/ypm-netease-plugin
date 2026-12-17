@@ -1,6 +1,6 @@
 {
   "name": "ypm-netease-plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Third-party NetEase Cloud Music source plugin for YesPlayMusic (developer preview)",
@@ -24,6 +24,7 @@
     "index.js",
     "plugin.json",
     "src",
+    "locales",
     "docs",
     "README.md",
     "CHANGELOG.md",

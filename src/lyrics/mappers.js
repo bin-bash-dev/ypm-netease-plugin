@@ -45,8 +45,9 @@ function matchTranslation(lines, start, end) {
   return lines.find((line) => line.at > start && line.at < end)?.text ?? "";
 }
 
-export function parseYrc(source, translationLrc = "") {
+export function parseYrc(source, translationLrc = "", romanizationLrc = "") {
   const translations = parseLrc(translationLrc);
+  const romanizations = parseLrc(romanizationLrc);
   const lines = [];
   const byStart = new Map();
   for (const raw of String(source || "").split(/\r?\n/)) {
@@ -79,11 +80,17 @@ export function parseYrc(source, translationLrc = "") {
         const translated = matchTranslation(translations, start, existing.end);
         if (translated) existing.translation = translated;
       }
+      if (!existing.romanization) {
+        const romanized = matchTranslation(romanizations, start, existing.end);
+        if (romanized) existing.romanization = romanized;
+      }
       continue;
     }
     const line = { start, end, text: body };
     const translated = matchTranslation(translations, start, end);
     if (translated) line.translation = translated;
+    const romanized = matchTranslation(romanizations, start, end);
+    if (romanized) line.romanization = romanized;
     if (words.length) line.words = words;
     byStart.set(start, line);
     lines.push(line);
@@ -101,9 +108,10 @@ export function mapLyrics(payload = {}) {
   const lrc = lyricText(payload.lrc);
   const translation = lyricText(payload.tlyric);
   const yrc = lyricText(payload.yrc);
+  const romanization = lyricText(payload.romalrc) || lyricText(payload.romanization);
   if (payload.nolyric || payload.uncollected || (isPlaceholderLyrics(lrc) && !yrc.trim())) {
     return { lrc: "", translation: "" };
   }
-  const lines = parseYrc(yrc, translation);
-  return { lrc, translation, ...(lines ? { lines } : {}) };
+  const lines = parseYrc(yrc, translation, romanization);
+  return { lrc, translation, ...(romanization ? { romanization } : {}), ...(lines ? { lines } : {}) };
 }

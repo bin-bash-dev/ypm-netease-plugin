@@ -1,0 +1,20 @@
+{
+  "网易云音乐": "NetEase Cloud Music",
+  "独立的第三方网易云音乐源：扫码登录、曲库、歌单、取流与歌词。": "Bağımsız üçüncü taraf NetEase Cloud Music kaynağı: QR girişi, katalog, çalma listeleri, akış ve şarkı sözleri.",
+  "登录方式": "Giriş yöntemi",
+  "二维码直接登录；官方网页模式在宿主独立网页窗口中完成，可使用网页、短信或密码登录，插件不接触密码。": "QR doğrudan giriş yapar. Resmi web modu ana uygulamanın ayrı web penceresinde açılır; web, SMS veya parola girişini destekler. Eklenti parolanızı asla görmez.",
+  "二维码": "QR kodu",
+  "官方网页登录": "Resmi web girişi",
+  "音质": "Ses kalitesi",
+  "优先使用所选音质，不可用时逐级降低；不会用试听片段代替完整歌曲。": "Seçilen kaliteyi tercih eder ve kademeli olarak düşer; önizleme parçaları asla tam şarkı sayılmaz.",
+  "跟随播放器": "Oynatıcıyı izle",
+  "标准": "Standart",
+  "较高": "Yüksek",
+  "极高": "Çok yüksek",
+  "无损": "Kayıpsız",
+  "Hi-Res": "Hi-Res",
+  "高清臻音": "Yüksek tanım",
+  "沉浸声": "Uzamsal ses",
+  "杜比全景声": "Dolby Atmos",
+  "超清母带": "Master"
+}

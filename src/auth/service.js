@@ -1,4 +1,6 @@
-import { failed, pluginError } from "../shared/errors.js";
+import { failed, pluginError, signInRequired } from "../shared/errors.js";
+import { parseCookieHeader } from "../shared/cookies.js";
+import { redactSecrets } from "../shared/redact.js";
 
 const QR_KEY_PATH = "/api/login/qrcode/unikey";
 const QR_CHECK_PATH = "/api/login/qrcode/client/login";
@@ -15,6 +17,34 @@ function accountFromProfile(profile) {
   };
 }
 
+export function profileFromResponse(payload) {
+  const profile = payload?.profile;
+  const account = accountFromProfile(profile);
+  if (!account) return null;
+  const facts = [];
+  if (profile.followed != null) facts.push({ label: "关注", value: String(profile.followed) });
+  if (profile.followeds != null) facts.push({ label: "粉丝", value: String(profile.followeds) });
+  if (profile.listenSongs != null) facts.push({ label: "听歌", value: String(profile.listenSongs) });
+  const badges = [];
+  if (profile.level) badges.push(`Lv.${profile.level}`);
+  if (Number(profile.vipType) > 0) badges.push("VIP");
+  const stats = [];
+  if (profile.playlistCount != null && Number.isFinite(Number(profile.playlistCount))) {
+    stats.push({ label: "歌单", value: Number(profile.playlistCount), unit: "个", link: "playlists" });
+  }
+  if (profile.listenSongs != null && Number.isFinite(Number(profile.listenSongs))) {
+    stats.push({ label: "累计听歌", value: Number(profile.listenSongs), unit: "首" });
+  }
+  return {
+    name: account.name,
+    imageUrl: account.imageUrl,
+    signature: String(profile.signature ?? ""),
+    ...(badges.length ? { badges } : {}),
+    ...(facts.length ? { facts } : {}),
+    ...(stats.length ? { stats: stats.slice(0, 3) } : {}),
+  };
+}
+
 export function createAuthService({
   client,
   session,
@@ -27,6 +57,8 @@ export function createAuthService({
   totalMs = 480000,
   retryDelayMs = 1500,
   maxNetworkRetries = 2,
+  settings = { get: () => "" },
+  webSignIn,
 }) {
   let loginSequence = 0;
 
@@ -39,6 +71,20 @@ export function createAuthService({
     session.clear();
     prompt({});
     return null;
+  }
+
+  async function profile() {
+    const current = session.account();
+    if (!current || !session.hasSession()) throw signInRequired();
+    const epoch = session.generation;
+    const response = await client.request(ACCOUNT_PATH, {}, {
+      cookies: session.cookies(),
+      deviceId: session.ensureDeviceId(crypto),
+    });
+    session.applyIfCurrent(epoch, response.cookies);
+    const mapped = profileFromResponse(response.result);
+    if (!mapped) throw signInRequired("无法读取网易云个人主页，请重新登录");
+    return mapped;
   }
 
   async function signIn() {
@@ -85,7 +131,29 @@ export function createAuthService({
       return confirmed;
     }
 
+    async function webLogin() {
+      if (typeof webSignIn !== "function") throw pluginError("unsupported", "当前宿主不支持官方网页登录");
+      let result;
+      try {
+        result = await webSignIn({
+          url: "https://music.163.com/#/login",
+          cookiesOf: "https://music.163.com",
+          until: ["MUSIC_U"],
+          userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0 Safari/537.36",
+        });
+      } catch (error) {
+        assertActive();
+        throw pluginError("signIn", `官方网页登录未完成：${redactSecrets(error?.message ?? "已取消")}`);
+      }
+      assertActive();
+      const raw = result?.cookie;
+      const cookies = typeof raw === "string" ? parseCookieHeader(raw) : raw && typeof raw === "object" ? raw : result?.cookies ?? {};
+      if (!cookies.MUSIC_U) throw pluginError("signIn", "未取得网易云登录会话，请重新登录");
+      return confirm(cookies);
+    }
+
     try {
+      if (String(settings.get?.("loginMode") ?? "qr") === "web") return await webLogin();
       const deadline = clock.now() + totalMs;
       while (clock.now() < deadline) {
         assertActive();
@@ -134,7 +202,7 @@ export function createAuthService({
     }
   }
 
-  return { account, signIn, signOut };
+  return { account, signIn, signOut, profile };
 }
 
 export { accountFromProfile };

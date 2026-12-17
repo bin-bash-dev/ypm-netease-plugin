@@ -22,6 +22,16 @@ export function mergeCookies(base = {}, update = {}) {
   return { ...base, ...update };
 }
 
+export function parseCookieHeader(header) {
+  const out = {};
+  for (const part of String(header || "").split(";")) {
+    const at = part.indexOf("=");
+    if (at <= 0) continue;
+    out[part.slice(0, at).trim()] = part.slice(at + 1).trim();
+  }
+  return out;
+}
+
 export function cookieHeader(cookies = {}) {
   return Object.entries(cookies)
     .filter(([name, value]) => name && value !== undefined && value !== null)

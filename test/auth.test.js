@@ -54,7 +54,7 @@ function successHandlers() {
     [ACCOUNT_PATH]: ({ options }) => {
       assert.equal(options.cookies.MUSIC_U, "session-secret");
       return {
-        result: { profile: { userId: 42, nickname: "Tester", avatarUrl: "http://img.example/a.jpg" } },
+        result: { profile: { userId: 42, nickname: "Tester", avatarUrl: "http://img.example/a.jpg", signature: "hello", followed: 3, followeds: 4, listenSongs: 100, level: 8, vipType: 11, playlistCount: 2 } },
         cookies: { MUSIC_U: "session-secret", __csrf: "csrf-2", NMTID: "device-cookie" },
       };
     },
@@ -156,4 +156,51 @@ test("missing QR keys and unknown QR states fail explicitly", async () => {
   });
   await assert.rejects(() => unknown.auth.signIn(), (error) => error.code === "failed" && /安全验证/.test(error.message));
   assert.equal(unknown.session.hasSession(), false);
+});
+test("official web sign-in captures the host cookie without exposing a password", async () => {
+  const handlers = successHandlers();
+  let webOptions;
+  const { auth, session, calls, prompts } = setup(handlers, {
+    settings: { get: (key) => key === "loginMode" ? "web" : "" },
+    webSignIn: async (options) => { webOptions = options; return { cookie: "MUSIC_U=session-secret; __csrf=csrf-2" }; },
+  });
+  const account = await auth.signIn();
+  assert.equal(account.id, "42");
+  assert.equal(session.hasSession(), true);
+  assert.equal(webOptions.url, "https://music.163.com/#/login");
+  assert.equal(webOptions.cookiesOf, "https://music.163.com");
+  assert.deepEqual(webOptions.until, ["MUSIC_U"]);
+  assert.equal(calls.some((call) => call.path === KEY_PATH), false);
+  assert.equal(calls.some((call) => call.path === ACCOUNT_PATH), true);
+  assert.deepEqual(prompts[prompts.length - 1], {});
+});
+
+test("web sign-in cancellation is explicit and redacts host error details", async () => {
+  const handlers = successHandlers();
+  const { auth, session } = setup(handlers, {
+    settings: { get: (key) => key === "loginMode" ? "web" : "" },
+    webSignIn: async () => { throw new Error("closed MUSIC_U=topsecret"); },
+  });
+  await assert.rejects(() => auth.signIn(), (error) => error.code === "signIn" && /未完成/.test(error.message) && !error.message.includes("topsecret"));
+  assert.equal(session.hasSession(), false);
+});
+
+test("web sign-in reports an unsupported host instead of falling back to QR", async () => {
+  const { auth, calls } = setup(successHandlers(), { settings: { get: () => "web" }, webSignIn: undefined });
+  await assert.rejects(() => auth.signIn(), (error) => error.code === "unsupported");
+  assert.equal(calls.length, 0);
+});
+
+test("profile maps public account fields and refuses anonymous access", async () => {
+  const { auth } = setup(successHandlers());
+  await assert.rejects(() => auth.profile(), (error) => error.code === "signIn");
+  await auth.signIn();
+  const profile = await auth.profile();
+  assert.equal(profile.name, "Tester");
+  assert.equal(profile.imageUrl, "https://img.example/a.jpg");
+  assert.equal(profile.signature, "hello");
+  assert.deepEqual(profile.badges, ["Lv.8", "VIP"]);
+  assert.deepEqual(profile.facts, [{ label: "关注", value: "3" }, { label: "粉丝", value: "4" }, { label: "听歌", value: "100" }]);
+  assert.deepEqual(profile.stats, [{ label: "歌单", value: 2, unit: "个", link: "playlists" }, { label: "累计听歌", value: 100, unit: "首" }]);
+  assert.equal(JSON.stringify(profile).includes("MUSIC_U"), false);
 });

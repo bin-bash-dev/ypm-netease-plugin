@@ -102,3 +102,11 @@ test("stream validates ids before calling the network and serializes output safe
     url: "https://cdn/a", type: "mp3", quality: "higher", bitRate: 192000, size: 99,
   });
 });
+
+test("extended stream metadata carries optional expiry, gain, and peak", () => {
+  const stream = toAudioStream({ url: "https://cdn/a", type: "flac", level: "lossless", br: 999000, size: 10, expi: 1200, gain: -5.2, peak: 0.91 }, "lossless", 1700000000000);
+  assert.equal(stream.expiresAt, "2023-11-14T22:33:20.000Z");
+  assert.equal(stream.gain, -5.2);
+  assert.equal(stream.peak, 0.91);
+  assert.equal("expiresAt" in toAudioStream({ url: "https://cdn/a" }, "standard", 1700000000000), false);
+});

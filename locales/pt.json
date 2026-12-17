@@ -1,0 +1,20 @@
+{
+  "网易云音乐": "NetEase Cloud Music",
+  "独立的第三方网易云音乐源：扫码登录、曲库、歌单、取流与歌词。": "Fonte independente de terceiros para NetEase Cloud Music: login por QR, catálogo, playlists, streaming e letras.",
+  "登录方式": "Método de login",
+  "二维码直接登录；官方网页模式在宿主独立网页窗口中完成，可使用网页、短信或密码登录，插件不接触密码。": "O QR faz login diretamente. O modo web oficial abre numa janela isolada do anfitrião e suporta login por web, SMS ou palavra-passe; o plugin nunca vê a palavra-passe.",
+  "二维码": "Código QR",
+  "官方网页登录": "Login web oficial",
+  "音质": "Qualidade de áudio",
+  "优先使用所选音质，不可用时逐级降低；不会用试听片段代替完整歌曲。": "Prefere a qualidade selecionada e desce gradualmente; trechos de pré-visualização nunca contam como faixas completas.",
+  "跟随播放器": "Seguir o reprodutor",
+  "标准": "Padrão",
+  "较高": "Superior",
+  "极高": "Muito alta",
+  "无损": "Sem perdas",
+  "Hi-Res": "Hi-Res",
+  "高清臻音": "Alta definição",
+  "沉浸声": "Áudio espacial",
+  "杜比全景声": "Dolby Atmos",
+  "超清母带": "Master"
+}
